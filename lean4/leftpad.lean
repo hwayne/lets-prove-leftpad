@@ -36,22 +36,22 @@ theorem leftpad_length (n: Nat) (a: Char) (s: String)
     : (leftpad n a s).length = max n (s.length) :=
   by simp [leftpad, Nat.sub_add_eq_max]
 
-theorem String.data_pushn (s: String) (c: Char) (n: Nat)
-    : (s.pushn c n).data = s.data ++ (List.replicate n c) := by
+theorem String.toList_pushn (s: String) (c: Char) (n: Nat)
+    : (s.pushn c n).toList = s.toList ++ (List.replicate n c) := by
   unfold String.pushn
   refine n.recOn ?z ?s
   case z => simp [Nat.repeat]
   case s =>
-    intro n (ih: (Nat.repeat (·.push c) n s).data = s.data ++ List.replicate n c)
+    intro n (ih: (Nat.repeat (·.push c) n s).toList = s.toList ++ List.replicate n c)
     simp [Nat.repeat, ih]
     exact Eq.symm List.replicate_succ'
 
 theorem leftpad_prefix (n: Nat) (a: Char) (s: String)
-    : (List.replicate (n - s.length) a) <+: (leftpad n a s).data := by
+    : (List.replicate (n - s.length) a) <+: (leftpad n a s).toList := by
   unfold leftpad
-  simp [String.data_append, String.data_pushn]
+  simp [String.toList_append, String.toList_pushn]
 
 theorem leftpad_suffix (n: Nat) (a: Char) (s: String)
-    : s.data <:+ (leftpad n a s).data := by
+    : s.toList <:+ (leftpad n a s).toList := by
   unfold leftpad
-  simp [String.data_append, String.data_pushn]
+  simp [String.toList_append, String.toList_pushn]
